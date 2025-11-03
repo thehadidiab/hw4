@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/n1"
+            android:layout_width="wrap_content"
+            android:layout_height="68dp"
+            android:layout_gravity="center"
+            android:layout_weight="120"
+            android:background="#FF0000"
+            android:text="" />
+
+        <TextView
+            android:id="@+id/n2"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_weight="120"
+            android:background="#FF0000"
+            android:text="" />
+
+        <TextView
+            android:id="@+id/n3"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_weight="120"
+            android:background="#FF0000"
+            android:text="" />
+
+        <TextView
+            android:id="@+id/n4"
+            android:layout_width="wrap_content"
+            android:layout_height="68dp"
+            android:layout_gravity="center"
+            android:layout_weight="120"
+            android:background="#FF0000"
+            android:text="" />
+
+        <TextView
+            android:id="@+id/n5"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_weight="120"
+            android:background="#FF0000"
+            android:text="" />
+
+        <TextView
+            android:id="@+id/n6"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_weight="120"
+            android:background="#FF0000"
+            android:text="" />
+    </LinearLayout>
+
+
+        <TextView
+            android:id="@+id/n"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="100dp"
+            android:gravity="center"
+            android:text="" />
+
+    <Button
+        android:id="@+id/b"
+        android:layout_width="120dp"
+        android:layout_height="60dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="30dp"
+        android:backgroundTint="#00FF0C"
+        android:gravity="center"
+        android:text="Start" />
+    <TextView
+        android:id="@+id/score"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_marginTop="60dp"
+        android:text="0 out of 6"
+        android:layout_gravity="center"
+        android:gravity="center"/>
+    <Button
+        android:id="@+id/ng"
+        android:layout_width="100dp"
+        android:layout_height="70dp"
+        android:layout_marginTop="45dp"
+        android:text="New Game"/>
+
+</LinearLayout>
