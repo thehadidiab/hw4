@@ -1,5 +1,6 @@
 package com.example.hw4;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
@@ -18,11 +19,15 @@ import androidx.core.view.WindowInsetsCompat;
 public class MainActivity extends AppCompatActivity {
     private TextView n1,n2,n3,n4,n5,n6,change,score;
     private boolean b1=false,b2=false,b3=false,b4=false,b5=false,b6=false;
-    private Button st,ng;
-    boolean start=true;
+    private Button st, ng, ScoreButton;
+    boolean start=false;
     private int right =0;
+    private Runnable ngr;
     Handler handler;
     int num[],vc;
+
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -53,16 +58,21 @@ public class MainActivity extends AppCompatActivity {
             @Override
 
             public void onClick(View v) {
-
-                if (start) {
+                start = !start;
+                if (start&&right<6) {
                     st.setText("Stop");
                     st.setBackgroundColor(0xFFFF0000);
-                    start=false;
-                    handler.postDelayed(runnable, 100);
+                    ngr = new Runnable(){
+                        @Override
+                        public void run(){
+                            vc=(int)(Math.random()*39) + 1;
+                            change.setText(String.valueOf(vc));
+
+                    handler.postDelayed(this, 10);}};
+                    handler.post(ngr);
                 }
-                if(!start){
+                else{
                     // Stop the timer (cancel)
-                    handler.removeCallbacks(runnable);
                     st.setText("Start");
                     st.setBackgroundColor( Color.GREEN );
                     start = true;
@@ -70,40 +80,44 @@ public class MainActivity extends AppCompatActivity {
 
                     if(num[0]==vc &&!b1){
                         right++;
-                        score.setText(right+ "out of 6");
+                        score.setText(right+ " out of 6");
                         b1 = true;
                         n1.setBackgroundColor(Color.GREEN);
                     }
                     if(vc==num[1]&&!b2){
                         right++;
-                        score.setText(right+ "out of 6");
+                        score.setText(right+ " out of 6");
                         b2 = true;
                         n2.setBackgroundColor(Color.GREEN);
                     }
                     if(num[2]==vc&&!b3){
                         right++;
-                        score.setText(right+ "out of 6");
+                        score.setText(right+ " out of 6");
                         b3 = true;
                         n3.setBackgroundColor(Color.GREEN);
                     }
                     if(num[3]==vc&&!b4){
                         right++;
-                        score.setText(right+ "out of 6");
+                        score.setText(right+ " out of 6");
                         b4 = true;
                         n4.setBackgroundColor(Color.GREEN);
                     }
                     if(num[4]==vc&&!b5){
                         right++;
-                        score.setText(right+ "out of 6");
+                        score.setText(right+ " out of 6");
                         b5 = true;
                         n5.setBackgroundColor(Color.GREEN);
                     }
                     if(num[5]==vc&&!b6){
                         right++;
-                        score.setText(right+ "out of 6");
+                        score.setText(right+ " out of 6");
                         b6 = true;
                         n6.setBackgroundColor(Color.GREEN);
                     }
+                    if(ngr!=null){
+                        handler.removeCallbacks(ngr);
+                    }
+                    start=!start;
                 }
             }
         });
@@ -130,11 +144,26 @@ public class MainActivity extends AppCompatActivity {
                     n5.setBackgroundColor(Color.RED);
                     n6.setBackgroundColor(Color.RED);
                     score.setText("0 out of 6");
+                    start = !start;
+                    right=0;
+                    b1=false;
+                    b2=false;
+                    b3=false;
+                    b4=false;
+                    b5=false;
+                    b6=false;
                 }
+            }
+        });
+        ScoreButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(MainActivity.this,ScoreActivity.class));
             }
         });
     }
     private void initVals() {
+        ScoreButton=findViewById(R.id.btnScore);
         n1 = findViewById(R.id.n1);
         n2 = findViewById(R.id.n2);
         n3 = findViewById(R.id.n3);
@@ -145,5 +174,6 @@ public class MainActivity extends AppCompatActivity {
         change = findViewById(R.id.n);
         score = findViewById(R.id.score);
         ng = findViewById(R.id.ng);
+
     }
 }

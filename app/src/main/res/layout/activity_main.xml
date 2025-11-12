@@ -91,11 +91,29 @@
         android:text="0 out of 6"
         android:layout_gravity="center"
         android:gravity="center"/>
-    <Button
-        android:id="@+id/ng"
-        android:layout_width="100dp"
-        android:layout_height="70dp"
-        android:layout_marginTop="45dp"
-        android:text="New Game"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="104dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/ng"
+            android:layout_width="wrap_content"
+            android:layout_height="70dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:text="New Game" />
+
+        <Button
+            android:id="@+id/btnScore"
+            android:layout_width="wrap_content"
+            android:layout_height="70dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:text="Score" />
+    </LinearLayout>
 
 </LinearLayout>
