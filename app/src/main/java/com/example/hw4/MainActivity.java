@@ -22,6 +22,7 @@ public class MainActivity extends AppCompatActivity {
     private Button st, ng, ScoreButton;
     boolean start=false;
     private int right =0;
+    public static int allRight=0,games=0;
     private Runnable ngr;
     Handler handler;
     int num[],vc;
@@ -37,6 +38,8 @@ public class MainActivity extends AppCompatActivity {
         for (int i = 0; i < 6; i++) {
             num[i] = (int) (Math.random() * (39) + 1);
         }
+        Intent scoreAC =new Intent(MainActivity.this,ScoreActivity.class);
+
         n1.setText(String.valueOf(num[0]));
         n2.setText(String.valueOf(num[1]));
         n3.setText(String.valueOf(num[2]));
@@ -83,36 +86,42 @@ public class MainActivity extends AppCompatActivity {
                         score.setText(right+ " out of 6");
                         b1 = true;
                         n1.setBackgroundColor(Color.GREEN);
+                        allRight++;
                     }
                     if(vc==num[1]&&!b2){
                         right++;
                         score.setText(right+ " out of 6");
                         b2 = true;
                         n2.setBackgroundColor(Color.GREEN);
+                        allRight++;
                     }
                     if(num[2]==vc&&!b3){
                         right++;
                         score.setText(right+ " out of 6");
                         b3 = true;
                         n3.setBackgroundColor(Color.GREEN);
+                        allRight++;
                     }
                     if(num[3]==vc&&!b4){
                         right++;
                         score.setText(right+ " out of 6");
                         b4 = true;
                         n4.setBackgroundColor(Color.GREEN);
+                        allRight++;
                     }
                     if(num[4]==vc&&!b5){
                         right++;
                         score.setText(right+ " out of 6");
                         b5 = true;
                         n5.setBackgroundColor(Color.GREEN);
+                        allRight++;
                     }
                     if(num[5]==vc&&!b6){
                         right++;
                         score.setText(right+ " out of 6");
                         b6 = true;
                         n6.setBackgroundColor(Color.GREEN);
+                        allRight++;
                     }
                     if(ngr!=null){
                         handler.removeCallbacks(ngr);
@@ -131,6 +140,7 @@ public class MainActivity extends AppCompatActivity {
                     for (int i = 0; i < 6; i++) {
                         num[i]=(int) (Math.random() * (39 ) +1);
                     }
+                    games++;
                     n1.setText(String.valueOf(num[0]));
                     n2.setText(String.valueOf(num[1]));
                     n3.setText(String.valueOf(num[2]));
@@ -158,8 +168,9 @@ public class MainActivity extends AppCompatActivity {
         ScoreButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                startActivity(new Intent(MainActivity.this,ScoreActivity.class));
-            }
+                if(games>=1){
+                startActivity(scoreAC);
+            }}
         });
     }
     private void initVals() {
