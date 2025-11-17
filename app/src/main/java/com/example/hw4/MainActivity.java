@@ -18,10 +18,11 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
     private TextView n1,n2,n3,n4,n5,n6,change,score;
+    private String name="Hadi";
     private boolean b1=false,b2=false,b3=false,b4=false,b5=false,b6=false;
     private Button st, ng, ScoreButton;
     boolean start=false;
-    private int right =0;
+    private int right =0,attempts =0;
     public static int allRight=0,games=0;
     private Runnable ngr;
     Handler handler;
@@ -38,8 +39,8 @@ public class MainActivity extends AppCompatActivity {
         for (int i = 0; i < 6; i++) {
             num[i] = (int) (Math.random() * (39) + 1);
         }
-        Intent scoreAC =new Intent(MainActivity.this,ScoreActivity.class);
-
+        Intent scoreAC =new Intent(this,ScoreActivity.class);
+        scoreAC.putExtra("NAME",name);
         n1.setText(String.valueOf(num[0]));
         n2.setText(String.valueOf(num[1]));
         n3.setText(String.valueOf(num[2]));
@@ -62,16 +63,17 @@ public class MainActivity extends AppCompatActivity {
 
             public void onClick(View v) {
                 start = !start;
-                if (start&&right<6) {
+                if (start&&attempts<6) {
                     st.setText("Stop");
                     st.setBackgroundColor(0xFFFF0000);
+                    attempts++;
                     ngr = new Runnable(){
                         @Override
                         public void run(){
                             vc=(int)(Math.random()*39) + 1;
                             change.setText(String.valueOf(vc));
 
-                    handler.postDelayed(this, 10);}};
+                    handler.postDelayed(this, 100);}};
                     handler.post(ngr);
                 }
                 else{
@@ -136,7 +138,7 @@ public class MainActivity extends AppCompatActivity {
 
         ng.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                if(right==6){
+                if(attempts==6){
                     for (int i = 0; i < 6; i++) {
                         num[i]=(int) (Math.random() * (39 ) +1);
                     }
@@ -156,6 +158,7 @@ public class MainActivity extends AppCompatActivity {
                     score.setText("0 out of 6");
                     start = !start;
                     right=0;
+                    attempts=0;
                     b1=false;
                     b2=false;
                     b3=false;
