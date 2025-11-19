@@ -32,8 +32,7 @@ public class ScoreActivity extends AppCompatActivity {
         back.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
-                    startActivity(mainAC);
+                    finish();
                 }
         });
     }
