@@ -1,5 +1,6 @@
 package com.example.hw4;
 
+import android.app.Dialog;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Color;
@@ -21,10 +22,11 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
     private TextView n1,n2,n3,n4,n5,n6,change,score;
-    private String name="";
-    private EditText etname;
+    private String fn="",age1="";
+    EditText insName,insAge;
+    private TextView nameandage;
     private boolean b1=false,b2=false,b3=false,b4=false,b5=false,b6=false;
-    private Button st, ng, ScoreButton,exit;
+    private Button st, ng, ScoreButton,exit,y,n,in;
     boolean start=false;
     private int right =0,attempts =0;
     public static int allRight=0,games=0;
@@ -39,6 +41,8 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         initVals();
+        create3();
+        nameandage.setText(fn+" "+age1);
         num = new int[6];
         for (int i = 0; i < 6; i++) {
             num[i] = (int) (Math.random() * (39) + 1);
@@ -60,11 +64,8 @@ public class MainActivity extends AppCompatActivity {
                 change.setText(String.valueOf(vc));
             }
         };
-
         st.setOnClickListener(new View.OnClickListener() {
-
             @Override
-
             public void onClick(View v) {
                 start = !start;
                 if (start&&attempts<6) {
@@ -85,8 +86,6 @@ public class MainActivity extends AppCompatActivity {
                     st.setText("Start");
                     st.setBackgroundColor( Color.GREEN );
                     start = true;
-
-
                     if(num[0]==vc &&!b1){
                         right++;
                         score.setText(right+ " out of 6");
@@ -136,14 +135,13 @@ public class MainActivity extends AppCompatActivity {
                 }
             }
         });
-
         exit.setOnClickListener(new View.OnClickListener() {
             @Override
-            public void onClick(View view) {
-                create();
+            public void onClick(View v) {
+                create2();
+
             }
         });
-
         ng.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 if(attempts==6){
@@ -180,8 +178,8 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 if(games>=1){
-                    name = etname.getText().toString();
-                    scoreAC.putExtra("NAME",name);
+
+                    scoreAC.putExtra("NAME",fn);
                     startActivity(scoreAC);
             }}
         });
@@ -197,19 +195,57 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(DialogInterface dialog, int i) {
                 finish();
                 System.exit(0);
-                System.exit(0);
                 dialog.dismiss();
             }
         });
         alertDialog.setNegativeButton("No",new DialogInterface.OnClickListener(){
             @Override
             public void onClick(DialogInterface dialog, int i) {
-
                 dialog.dismiss();
             }
         });
         AlertDialog dialog = alertDialog.create();
         dialog.show();
+    }
+    private void create2(){
+        Dialog d = new Dialog(MainActivity.this);
+        d.setContentView(R.layout.my_dialog);
+        y=d.findViewById(R.id.pos);
+        n=d.findViewById(R.id.neg);
+        y.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                finish();
+                System.exit(0);
+            }
+        });
+        n.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                d.dismiss();
+            }
+        });
+        d.show();
+    }
+    private void create3(){
+        Dialog d = new Dialog(MainActivity.this);
+        d.setContentView(R.layout.start_dialog);
+        insAge=d.findViewById(R.id.ageINS);
+        insName=d.findViewById(R.id.nameINS);
+        in = d.findViewById(R.id.in);
+        in.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if(!(insName.getText().toString().isEmpty())&&!(insAge.getText().toString().isEmpty())){
+                    age1=insAge.getText().toString();
+                    fn=insName.getText().toString();
+                    nameandage.setText(fn+" "+age1);
+                    d.dismiss();
+                }
+            }
+        });
+
+        d.show();
     }
     private void initVals() {
         ScoreButton=findViewById(R.id.btnScore);
@@ -220,11 +256,13 @@ public class MainActivity extends AppCompatActivity {
         n5 = findViewById(R.id.n5);
         n6 = findViewById(R.id.n6);
         st = findViewById(R.id.b);
-        etname=findViewById(R.id.etname);
         exit = findViewById(R.id.exit);
         change = findViewById(R.id.n);
         score = findViewById(R.id.score);
         ng = findViewById(R.id.ng);
+        y=findViewById(R.id.pos);
+        n=findViewById(R.id.neg);
+        nameandage=findViewById(R.id.tvnaa);
 
     }
 }
